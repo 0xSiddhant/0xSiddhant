@@ -1,6 +1,6 @@
 <div align="center">
 
-```
+<pre>
         ███╗   ███╗ ██████╗ ██████╗ ██╗██╗     ███████╗         
         ████╗ ████║██╔═══██╗██╔══██╗██║██║     ██╔════╝         
         ██╔████╔██║██║   ██║██████╔╝██║██║     █████╗           
@@ -13,7 +13,7 @@
 ██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝  ██╔══╝  ██╔══██╗
 ███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗███████╗██║  ██║
 ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝╚═╝  ╚═╝
-```
+</pre>
 
 # `SIDDHANT`
 
@@ -140,7 +140,7 @@ let currentFocus: [String] = [
 
 - 📧 [hi@0xsiddhant.com](mailto:hi@0xsiddhant.com)
 - 💼 [linkedin.com/in/siddhantkr](https://linkedin.com/in/siddhantkr)
-- 🐦 [@0xSiddhant](https://x.com/0xSiddhant)
+- 🐦 [@0x_Siddhant](https://x.com/0x_Siddhant)
 
 ---
 
@@ -153,7 +153,7 @@ _"Ship fast. Break nothing. Measure everything."_
   <img alt="Snake animation" src="https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/github-contribution-grid-snake.svg">
 </picture>
 
-```
+<pre>
 siddhant@macbook-pro ~ % exit
 Saving session...
 ...copying shared history...
@@ -161,6 +161,6 @@ Saving session...
 ...completed.
 
 [Process completed]
-```
+</pre>
 
 </div>
