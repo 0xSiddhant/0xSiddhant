@@ -1,21 +1,31 @@
 <div align="center">
 
 ```
-██╗ ██████╗ ███████╗    ███████╗███╗   ██╗ ██████╗ ██╗███╗   ██╗███████╗███████╗██████╗
-██║██╔═══██╗██╔════╝    ██╔════╝████╗  ██║██╔════╝ ██║████╗  ██║██╔════╝██╔════╝██╔══██╗
-██║██║   ██║███████╗    █████╗  ██╔██╗ ██║██║  ███╗██║██╔██╗ ██║█████╗  █████╗  ██████╔╝
-██║██║   ██║╚════██║    ██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝  ██╔══╝  ██╔══██╗
-██║╚██████╔╝███████║    ███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗███████╗██║  ██║
-╚═╝ ╚═════╝ ╚══════╝    ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝╚═╝  ╚═╝
+        ███╗   ███╗ ██████╗ ██████╗ ██╗██╗     ███████╗         
+        ████╗ ████║██╔═══██╗██╔══██╗██║██║     ██╔════╝         
+        ██╔████╔██║██║   ██║██████╔╝██║██║     █████╗           
+        ██║╚██╔╝██║██║   ██║██╔══██╗██║██║     ██╔══╝           
+        ██║ ╚═╝ ██║╚██████╔╝██████╔╝██║███████╗███████╗         
+        ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚═╝╚══════╝╚══════╝         
+███████╗███╗   ██╗ ██████╗ ██╗███╗   ██╗███████╗███████╗██████╗ 
+██╔════╝████╗  ██║██╔════╝ ██║████╗  ██║██╔════╝██╔════╝██╔══██╗
+█████╗  ██╔██╗ ██║██║  ███╗██║██╔██╗ ██║█████╗  █████╗  ██████╔╝
+██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝  ██╔══╝  ██╔══██╗
+███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗███████╗██║  ██║
+╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝╚═╝  ╚═╝
 ```
 
 # `SIDDHANT`
 
-### Senior iOS Engineer · Fintech · Real-Time Systems · Performance
+### Senior Full-Stack Engineer · Mobile First · Fintech · Real-Time Systems · Performance
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/siddhantkr)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:siddhantkr@icloud.com)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hi@0xsiddhant.com)
 ![Profile Views](https://komarev.com/ghpvc/?username=0xSiddhant&style=flat-square&color=1A5276)
+
+![Terminal typing out my GitHub stats and tech stack](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/terminal.gif)
+
+![Pac-Man eating my contribution graph](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/pacman-contribution-graph-dark.svg)
 
 </div>
 
@@ -25,7 +35,9 @@
 
 ```swift
 struct SiddhantKumar {
-    let role       = "Senior iOS Engineer @ INDMoney"
+    let role       = "Senior Full-Stack Engineer, Mobile First"
+    let company    = "INDMoney"
+    let builds     = ["Mobile apps", "Backend services", "Web frontends"]
     let experience = "6 years"
     let domains    = ["Fintech", "Travel", "E-Commerce"]
     let focus      = ["Performance", "Real-Time Systems", "Clean Architecture"]
@@ -47,6 +59,8 @@ struct SiddhantKumar {
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell_Scripting-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
@@ -77,6 +91,33 @@ struct SiddhantKumar {
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=0xSiddhant&layout=compact&theme=dark&hide_border=true&bg_color=0D1117&title_color=1A9EDC&text_color=C9D1D9)
 
+![GitHub trophies: commits, pull requests, repositories, experience](https://icon.mzrdev.com/trophy?username=0xSiddhant&theme=dark&columns=4&title=false&items=commits,pullrequest,repositories,experience)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/profile-night-green.svg">
+  <img alt="3D contribution graph" src="https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/profile-green-animate.svg">
+</picture>
+
+![Contribution village through the seasons](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/maeul-in-the-sky-dark.svg)
+
+</div>
+
+---
+
+## `swift run arcade` — Contribution Games
+
+<div align="center">
+
+![Mario running across my contribution graph](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/mario_contribution.svg)
+
+![Commit Defense, a tower defense game on my contribution graph](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/lane-defense.svg)
+
+![Galaga on my contribution graph](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/galaga-contribution-graph-dark.svg)
+
+![Boss Fight, my commits shooting a giant snake](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/boss-fight.svg)
+
+![Bomberman on my contribution graph](https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/bomberman-contribution-graph-dark.svg)
+
 </div>
 
 ---
@@ -95,10 +136,10 @@ let currentFocus: [String] = [
 
 ## `git remote` — Let's Connect
 
-> I'm always open to interesting iOS problems, architecture discussions, and collaboration.
+> I'm always open to interesting mobile and backend problems, architecture discussions, and collaboration.
 
 ```
-📧  siddhantkr@icloud.com
+📧  hi@0xsiddhant.com
 💼  linkedin.com/in/siddhantkr
 🐦  @0xSiddhant
 ```
