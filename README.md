@@ -19,7 +19,7 @@
 
 ### Senior Full-Stack Engineer · Mobile First · Fintech · Real-Time Systems · Performance
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/siddhantkr)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square)](https://linkedin.com/in/siddhantkr)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hi@0xsiddhant.com)
 ![Profile Views](https://komarev.com/ghpvc/?username=0xSiddhant&style=flat-square&color=1A5276)
 
@@ -38,7 +38,7 @@ struct SiddhantKumar {
     let role       = "Senior Full-Stack Engineer, Mobile First"
     let company    = "INDMoney"
     let builds     = ["Mobile apps", "Backend services", "Web frontends"]
-    let experience = "6 years"
+    let experience = "Since 2019"
     let domains    = ["Fintech", "Travel", "E-Commerce"]
     let focus      = ["Performance", "Real-Time Systems", "Clean Architecture"]
     let location   = "Gurugram, India 🇮🇳"
@@ -138,11 +138,9 @@ let currentFocus: [String] = [
 
 > I'm always open to interesting mobile and backend problems, architecture discussions, and collaboration.
 
-```
-📧  hi@0xsiddhant.com
-💼  linkedin.com/in/siddhantkr
-🐦  @0xSiddhant
-```
+- 📧 [hi@0xsiddhant.com](mailto:hi@0xsiddhant.com)
+- 💼 [linkedin.com/in/siddhantkr](https://linkedin.com/in/siddhantkr)
+- 🐦 [@0xSiddhant](https://x.com/0xSiddhant)
 
 ---
 
@@ -150,7 +148,10 @@ let currentFocus: [String] = [
 
 _"Ship fast. Break nothing. Measure everything."_
 
-![Snake animation](https://github.com/0xSiddhant/0xSiddhant/blob/output/github-contribution-grid-snake-dark.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/github-contribution-grid-snake-dark.svg">
+  <img alt="Snake animation" src="https://raw.githubusercontent.com/0xSiddhant/0xSiddhant/output/github-contribution-grid-snake.svg">
+</picture>
 
 ```
 siddhant@macbook-pro ~ % exit

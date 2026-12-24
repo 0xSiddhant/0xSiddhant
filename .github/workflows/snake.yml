@@ -76,7 +76,10 @@ jobs:
           TERMINAL_SHA: 87aabc875b84d876cbd7719edf7e20d892fa6a1d
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install github-readme-terminal==0.0.3
+          pip install --no-deps github-readme-terminal==0.0.3 \
+            pillow==10.4.0 requests==2.34.2 python-dotenv==1.2.4 python-dateutil==2.9.0.post0 \
+            icecream==2.3.1 tomli==2.5.0 asttokens==3.0.2 certifi==2026.11.20 colorama==0.4.6 \
+            charset-normalizer==3.5.3 executing==2.3.0 idna==3.22 Pygments==2.21.1 six==1.17.0 urllib3==2.8.1
           curl -fsSL "https://github.com/dbuzatto/gif-terminal/archive/$TERMINAL_SHA.tar.gz" | tar xz
           cd "gif-terminal-$TERMINAL_SHA"
           cat > my_skills.py <<'EOF'
@@ -118,7 +121,7 @@ jobs:
           path: dist
 
       - name: Push to Output Branch
-        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
