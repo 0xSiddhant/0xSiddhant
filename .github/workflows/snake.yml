@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Profile Graphics
 
 on:
   schedule:
@@ -8,6 +8,10 @@ on:
     branches:
       - main
 
+# Generators are third-party code: read-only token here, only publish can write.
+permissions:
+  contents: read
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -15,15 +19,113 @@ jobs:
 
     steps:
       - name: Generate Snake Animation
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
+      # The arcade action posts your username and scores to its author's server.
+      - name: Block Arcade Telemetry
+        run: echo "127.0.0.1 elec.abozanona.me" | sudo tee -a /etc/hosts
+
+      - name: Generate Arcade Games
+        uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68 # main, 2026-12-23
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: pacman,galaga,bomberman
+
+      - name: Generate Village
+        uses: t1seo/maeul-in-the-sky@328131f28c2a33ef8102cfa5722347327c6fa1fb # v2.1.0
+        with:
+          output_dir: dist
+
+      - name: Generate 3D Graph
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Generate Commit Defense, Boss Fight and Mario
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          BLOCKS_SHA: 1eda138c65dc189b34a1dc1d1d51ace39f77e192
+          MARIO_SHA: dcdbeef3d7f8304cc2cc0ebee01d0029af09ba9c
+          LD_LEVEL: 1 # higher levels of Commit Defense end in "CORE BREACHED" with this graph
+          LD_THEMES: dark
+        run: |
+          curl -fsSL "https://github.com/okanerturan/github-blocks/archive/$BLOCKS_SHA.tar.gz" | tar xz
+          for block in lane-defense boss-fight; do
+            BLOCK=$block node "github-blocks-$BLOCKS_SHA/action/generate.mjs"
+          done
+          curl -fsSL "https://github.com/sapthesh/Mario-Contribution-Graph/archive/$MARIO_SHA.tar.gz" | tar xz
+          GITHUB_ACTOR="$PROFILE_USER" python3 "Mario-Contribution-Graph-$MARIO_SHA/generate_mario.py"
+          # The Mario script exits 0 on API errors and draws an empty graph.
+          grep -q 'class="lvl' mario_contribution.svg
+          mv mario_contribution.svg profile-3d-contrib/profile-{green-animate,night-green}.svg dist/
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13" # github-readme-terminal needs Pillow 10, which has no 3.14 wheels
+
+      - name: Generate Terminal GIF
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TERMINAL_SHA: 87aabc875b84d876cbd7719edf7e20d892fa6a1d
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install --no-deps github-readme-terminal==0.0.3 \
+            pillow==10.4.0 requests==2.34.2 python-dotenv==1.2.4 python-dateutil==2.9.0.post0 \
+            icecream==2.3.1 tomli==2.5.0 asttokens==3.0.2 certifi==2026.11.20 colorama==0.4.6 \
+            charset-normalizer==3.5.3 executing==2.3.0 idna==3.22 Pygments==2.21.1 six==1.17.0 urllib3==2.8.1
+          curl -fsSL "https://github.com/dbuzatto/gif-terminal/archive/$TERMINAL_SHA.tar.gz" | tar xz
+          cd "gif-terminal-$TERMINAL_SHA"
+          cat > my_skills.py <<'EOF'
+          skills = [
+              ("\x1b[94mRole:\x1b[0m         ", "Senior Full-Stack Engineer, Mobile First"),
+              ("\x1b[94miOS:\x1b[0m          ", "Swift, SwiftUI, UIKit, Xcode"),
+              ("\x1b[94mMobile:\x1b[0m       ", "Kotlin, Android, Flutter, Dart"),
+              ("\x1b[94mBackend:\x1b[0m      ", "Node.js, TypeScript, JavaScript, Python, Shell"),
+              ("\x1b[94mNetworking:\x1b[0m   ", "mTLS, Protobuf, Brotli, NATS"),
+              ("\x1b[94mFocus:\x1b[0m        ", "Performance, Real-Time Systems"),
+          ]
+          EOF
+          # GitHub's API reports fewer followers than the profile page. Use the page, or the API if it can't be read.
+          FOLLOWERS=$(curl -fsSL "https://github.com/$GITHUB_REPOSITORY_OWNER" | tr -d '\n' |
+            sed -nE 's/.*tab=followers">.*<span class="text-bold[^"]*">([0-9.,k]+)<\/span> *followers.*/\1/p')
+          # Use my skills, fail instead of drawing "--" stats, and authenticate the repo count.
+          sed -i \
+            -e 's/^for i, (label, value) in enumerate(skills):/assert has_stats\nfrom my_skills import skills\n&/' \
+            -e 's|/users/{username}"|&, headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]}|' \
+            -e "s/{github_stats.total_followers}/${FOLLOWERS:-&}/" \
+            generate_liquid_glass.py
+          grep -q 'import skills' generate_liquid_glass.py
+          python3 generate_liquid_glass.py
+          mv output.gif ../dist/terminal.gif
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
       - name: Push to Output Branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
