@@ -92,10 +92,14 @@ jobs:
               ("\x1b[94mFocus:\x1b[0m        ", "Performance, Real-Time Systems"),
           ]
           EOF
+          # GitHub's API reports fewer followers than the profile page. Use the page, or the API if it can't be read.
+          FOLLOWERS=$(curl -fsSL "https://github.com/$GITHUB_REPOSITORY_OWNER" | tr -d '\n' |
+            sed -nE 's/.*tab=followers">.*<span class="text-bold[^"]*">([0-9.,k]+)<\/span> *followers.*/\1/p')
           # Use my skills, fail instead of drawing "--" stats, and authenticate the repo count.
           sed -i \
             -e 's/^for i, (label, value) in enumerate(skills):/assert has_stats\nfrom my_skills import skills\n&/' \
             -e 's|/users/{username}"|&, headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]}|' \
+            -e "s/{github_stats.total_followers}/${FOLLOWERS:-&}/" \
             generate_liquid_glass.py
           grep -q 'import skills' generate_liquid_glass.py
           python3 generate_liquid_glass.py
